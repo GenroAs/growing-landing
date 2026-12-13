@@ -761,8 +761,8 @@ const messageCounter = document.querySelector("#message-counter");
 const formFeedback = document.querySelector("#form-feedback");
 
 
-const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;       
-const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;       
+const nameRe = /^[A-Za-zА-Яа-яЁёүҮөӨҢң\s-]+$/u;       
+const emailRe = /^[\w.-]+@[\w.-]+\.[a-z]{2,}$/i;           
 const phoneRe = /^\+996\d{9}$/;                     
 const MESSAGE_MAX = 500;
 
