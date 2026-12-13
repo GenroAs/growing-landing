@@ -563,7 +563,7 @@ console.log(hasVue);     // false
 let category = "all";
 let technology = "all";
 let sortBy = "default";
-let query = "";                       // лаба 13: текст поиска
+let query = "";                       
 let limit = 4;
 const PAGE_SIZE = 4;
 
@@ -574,7 +574,7 @@ const sortSelect = document.querySelector("#sort");
 const countEl = document.querySelector("#count");
 const emptyState = document.querySelector("#empty-state");
 const showMoreBtn = document.querySelector("#show-more");
-const searchInput = document.querySelector("#project-search");   // лаба 13
+const searchInput = document.querySelector("#project-search");   
 const clearSearchBtn = document.querySelector("#clear-search");
 
 function createProjectCard(project) {
@@ -637,14 +637,13 @@ function renderProjects(list, limit = 4) {
     });
 }
 
-/* ---------- Лаба 13, задания 03–04. Поиск по названию, описанию и технологиям ---------- */
 function searchProjects(list, query = "") {
-    query = query.trim().toLowerCase();            // пробелы по краям и регистр не важны
+    query = query.trim().toLowerCase();            
     return list.filter(project =>
         project.title.toLowerCase().includes(query) ||
         project.description.toLowerCase().includes(query) ||
         project.technologies.some(tech => tech.toLowerCase().includes(query))
-    );                                             // пустой запрос: includes("") всегда true
+    );                                             
 }
 
 function filterProjects(list, category = "all") {
@@ -687,7 +686,7 @@ function updateEmptyState(list) {
 }
 
 function updateProjects() {
-    let result = searchProjects(projects, query);          // 0. поиск (лаба 13)
+    let result = searchProjects(projects, query);         
     result = filterProjects(result, category);       
     result = filterByTechnology(result, technology);       
     result = sortProjects(result, sortBy);                
@@ -728,7 +727,6 @@ sortSelect.addEventListener("change", () => {
 
 showMoreBtn.addEventListener("click", showMore);
 
-/* ---------- Лаба 13, задание 02. Поле поиска и кнопка очистки ---------- */
 searchInput.addEventListener("input", () => {
     query = searchInput.value;
     limit = PAGE_SIZE;
@@ -745,11 +743,6 @@ clearSearchBtn.addEventListener("click", () => {
 
 updateProjects();                                          
 
-
-
-/* =====================================================================
-   ЛАБОРАТОРНАЯ №13. Форма обратной связи
-   ===================================================================== */
 const contactForm = document.querySelector("#contact-form");
 const nameInput = document.querySelector("#contact-name");
 const emailInput = document.querySelector("#contact-email");
@@ -767,22 +760,19 @@ const agreementError = document.querySelector("#agreement-error");
 const messageCounter = document.querySelector("#message-counter");
 const formFeedback = document.querySelector("#form-feedback");
 
-/* ---------- Регулярные выражения ---------- */
-const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;       // буквы любого алфавита, пробел или дефис между словами
-const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;        // учебный формат: что-то@что-то.что-то
-const phoneRe = /^\+996\d{9}$/;                      // +996 и ровно 9 цифр
+
+const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;       
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;       
+const phoneRe = /^\+996\d{9}$/;                     
 const MESSAGE_MAX = 500;
 
-/* ---------- Вывод результата проверки поля ---------- */
 function showResult(input, error, message) {
     error.textContent = message;
     input.classList.toggle("invalid", message !== "");
     input.classList.toggle("valid", message === "");
     input.setAttribute("aria-invalid", String(message !== ""));
-    return message === "";                                    // true — ошибки нет
+    return message === "";                                    
 }
-
-/* ---------- Задание 08. Имя ---------- */
 function validateName() {
     const value = nameInput.value.trim();
     let message = "";
@@ -796,7 +786,6 @@ function validateName() {
     return showResult(nameInput, nameError, message);
 }
 
-/* ---------- Задание 09. Email ---------- */
 function validateEmail() {
     const value = emailInput.value.trim();
     let message = "";
@@ -807,10 +796,8 @@ function validateEmail() {
     }
     return showResult(emailInput, emailError, message);
 }
-
-/* ---------- Задание 10. Телефон ---------- */
 function validatePhone() {
-    const phone = phoneInput.value.trim().replace(/[\s()-]/g, "");   // убираем пробелы, скобки, дефисы
+    const phone = phoneInput.value.trim().replace(/[\s()-]/g, "");   
     let message = "";
     if (phone === "") {
         message = "Введите номер телефона";
@@ -819,19 +806,17 @@ function validatePhone() {
     }
     return showResult(phoneInput, phoneError, message);
 }
-
-/* ---------- Задание 11. Маска телефона ---------- */
 function formatPhone(value) {
-    let digits = value.replace(/\D/g, "");                    // оставляем только цифры
+    let digits = value.replace(/\D/g, "");                    
     if (digits.startsWith("996")) {
-        digits = digits.slice(3);                             // отделяем код страны (и из вставленного номера)
+        digits = digits.slice(3);                             
     }
     if (digits.startsWith("0")) {
-        digits = digits.slice(1);                             // локальный ноль: 0700... -> 700...
+        digits = digits.slice(1);                             
     }
-    digits = digits.slice(0, 9);                              // национальная часть — максимум 9 цифр
+    digits = digits.slice(0, 9);                             
     if (digits === "") {
-        return "";                                            // очистка и Backspace до пустого поля
+        return "";                                           
     }
     let result = `+996 (${digits.slice(0, 3)}`;
     if (digits.length > 3) result += `) ${digits.slice(3, 6)}`;
@@ -843,7 +828,6 @@ phoneInput.addEventListener("input", () => {
     phoneInput.value = formatPhone(phoneInput.value);
 });
 
-/* ---------- Задание 12. Услуга, сообщение, согласие + счётчик ---------- */
 function validateService() {
     const message = serviceSelect.value === "" ? "Выберите услугу" : "";
     return showResult(serviceSelect, serviceError, message);
@@ -866,11 +850,10 @@ function validateAgreement() {
 }
 
 function updateMessageCounter() {
-    messageCounter.textContent = messageInput.value.length + " / " + MESSAGE_MAX;   // фактическая длина
+    messageCounter.textContent = messageInput.value.length + " / " + MESSAGE_MAX;   
 }
 messageInput.addEventListener("input", updateMessageCounter);
 
-/* ---------- Проверка по ходу заполнения ---------- */
 const textFields = [
     { input: nameInput, validate: validateName },
     { input: emailInput, validate: validateEmail },
@@ -878,17 +861,16 @@ const textFields = [
     { input: messageInput, validate: validateMessage }
 ];
 textFields.forEach(({ input, validate }) => {
-    input.addEventListener("blur", validate);                 // при уходе с поля — проверяем
+    input.addEventListener("blur", validate);                
     input.addEventListener("input", () => {
         if (input.classList.contains("invalid")) {
-            validate();                                       // исправляем ошибку сразу при вводе
+            validate();                                       
         }
     });
 });
 serviceSelect.addEventListener("change", validateService);
 agreementInput.addEventListener("change", validateAgreement);
 
-/* ---------- Задание 13. Общая валидация и локальная отправка ---------- */
 function setFeedback(text, type = "") {
     formFeedback.textContent = text;
     formFeedback.classList.toggle("success", type === "success");
@@ -905,14 +887,13 @@ function clearFormState() {
     errors.forEach(error => {
         error.textContent = "";
     });
-    updateMessageCounter();                                   // 0 / 500
+    updateMessageCounter();                                 
 }
 
 contactForm.addEventListener("submit", event => {
-    event.preventDefault();                                   // страница не перезагружается
+    event.preventDefault();                                  
     setFeedback("");
 
-    // Все шесть проверок вызываем отдельно, чтобы ошибки показались одновременно
     const nameOk = validateName();
     const emailOk = validateEmail();
     const phoneOk = validatePhone();
@@ -923,24 +904,23 @@ contactForm.addEventListener("submit", event => {
     if (!(nameOk && emailOk && phoneOk && serviceOk && messageOk && agreementOk)) {
         const firstInvalid = contactForm.querySelector(".invalid");
         if (firstInvalid) {
-            firstInvalid.focus();                             // форму НЕ очищаем
+            firstInvalid.focus();                            
         }
         setFeedback("Проверьте форму: исправьте отмеченные поля.", "error");
         return;
     }
 
-    const data = Object.fromEntries(new FormData(contactForm));   // {name, email, phone, service, message, agreement}
+    const data = Object.fromEntries(new FormData(contactForm));   
     console.log("Данные формы (обработаны локально, без сервера):", data);
 
     setFeedback("Спасибо, " + data.name.trim() + "! Сообщение обработано локально — сервер не используется.", "success");
-    contactForm.reset();                                      // значения полей
-    clearFormState();                                         // классы, ошибки и счётчик
+    contactForm.reset();                                      
+    clearFormState();                                        
 });
 
-/* ---------- Задание 14. Связь карточек услуг с формой ---------- */
 function orderService(value) {
-    serviceSelect.value = value;                              // выбираем услугу в select
-    validateService();                                        // убираем возможную ошибку
+    serviceSelect.value = value;                              
+    validateService();                                        
     contactForm.scrollIntoView({ behavior: "smooth", block: "center" });
-    nameInput.focus({ preventScroll: true });                 // фокус на имя, прокрутку делает scrollIntoView
+    nameInput.focus({ preventScroll: true });                 
 }
