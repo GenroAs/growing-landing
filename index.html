@@ -121,6 +121,8 @@
                 <button type="button" class="filter-button category" data-category="landing" aria-pressed="false">Лендинги</button>
                 <button type="button" class="filter-button category" data-category="shop" aria-pressed="false">Магазины</button>
                 <button type="button" class="filter-button category" data-category="app" aria-pressed="false">Приложения</button>
+                <button type="button" class="filter-button favorites-toggle" id="favorites-toggle" aria-pressed="false">♥ Избранное
+                    <span class="favorites-count" id="favorites-count">0</span></button>
             </div>
             <div class="portfolio-selects">
                 <label class="select-field" for="tech"><span>Технология</span>
@@ -145,7 +147,7 @@
         <div class="projects-grid" id="projects-list"></div>
         <div class="empty-state hidden" id="empty-state">
             <strong>Ничего не найдено</strong>
-            <p>По вашему запросу и выбранным фильтрам проектов нет. Измените поиск или фильтры.</p>
+            <p id="empty-text">По вашему запросу и выбранным фильтрам проектов нет. Измените поиск или фильтры.</p>
         </div>
         <div class="show-more-wrap">
             <button type="button" class="button button-outline" id="show-more">Показать ещё</button>
@@ -206,6 +208,7 @@
                 <div><p class="section-label">06 / Отзывы</p>
                     <h2>Что говорят <em>обо мне.</em></h2></div>
                 <p class="section-intro">Листайте отзывы стрелками.</p></div>
+            <div class="reviews-slider" id="reviews-slider">
             <div class="review-card" id="review-card">
                 <div class="review-stars" aria-label="Пять звёзд">★★★★★</div>
                 <blockquote id="review-text">«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная
@@ -221,6 +224,7 @@
                     <button type="button" id="prev-review" aria-label="Предыдущий отзыв">←</button>
                     <button type="button" id="next-review" aria-label="Следующий отзыв">→</button>
                 </div>
+            </div>
             </div>
         </div>
     </section>
@@ -282,15 +286,17 @@
                 </label>
                 <small class="field-error" id="agreement-error" aria-live="polite"></small>
 
-                <button class="button button-primary" type="submit">Отправить сообщение ↗</button>
-                <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
+                <button class="button button-primary" id="send-btn" type="submit">Отправить сообщение ↗</button>
+                <div class="form-status" id="form-status" role="status" hidden>
+                    <span class="spinner" aria-hidden="true" hidden></span><span id="status-text"></span>
+                </div>
             </form>
         </div>
     </section>
 </main>
 <footer class="footer">
     <div class="container footer-inner"><a class="brand" href="#top"><span class="brand-mark">G</span> grow<span
-            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing</span><a href="#top">Наверх ↑</a>
+            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing · <span id="visit-counter">Загрузок в этой вкладке: 1</span></span><a href="#top">Наверх ↑</a>
     </div>
 </footer>
 </body>
