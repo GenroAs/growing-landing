@@ -938,7 +938,7 @@ function setState(type, message = "") {
     contactForm.setAttribute("aria-busy", String(type === "loading"));
 }
 
-const FORM_SUCCESS_CHANCE = 0.7;      // для проверки на защите: 1 — всегда успех, 0 — всегда ошибка
+const FORM_SUCCESS_CHANCE = 0.7;      
 
 function sendForm(success = true) {
     return new Promise((resolve, reject) => {
@@ -952,43 +952,40 @@ function sendForm(success = true) {
     });
 }
 
-/* ---------- Лаба 14, задание 13. Асинхронный submit ---------- */
-let sending = false;                                      // флаг защиты от повторной отправки
+let sending = false;                                      
 
 contactForm.addEventListener("submit", async event => {
     event.preventDefault();
     if (sending) {
-        return;                                           // уже идёт отправка
+        return;                                           
     }
-
-    // Все шесть проверок вызываются отдельно, чтобы все ошибки показались сразу
     const checks = [validateName(), validateEmail(), validatePhone(),
         validateService(), validateMessage(), validateAgreement()];
     if (!checks.every(Boolean)) {
         const firstInvalid = contactForm.querySelector(".invalid");
         if (firstInvalid) {
-            firstInvalid.focus();                         // форму НЕ очищаем
+            firstInvalid.focus();                         
         }
         setState("error", "Проверьте форму: исправьте отмеченные поля.");
         return;
     }
 
-    const data = Object.fromEntries(new FormData(contactForm));   // собираем данные ДО блокировки
+    const data = Object.fromEntries(new FormData(contactForm));   
     console.log("Данные формы (обработаны локально, без сервера):", data);
 
     sending = true;
     setState("loading", "Отправляем...");
     try {
         const result = await sendForm(Math.random() < FORM_SUCCESS_CHANCE);
-        contactForm.reset();                              // успех: очищаем форму
-        clearFormState();                                 // классы, ошибки, счётчик 0 / 500
-        localStorage.removeItem("draft");                 // и удаляем черновик
+        contactForm.reset();                              
+        clearFormState();                                 
+        localStorage.removeItem("draft");                 
         setState("success", "Спасибо, " + data.name.trim() + "! " + result);
     } catch (err) {
-        setState("error", err.message + ". Данные сохранены, попробуйте ещё раз.");   // черновик остаётся
+        setState("error", err.message + ". Данные сохранены, попробуйте ещё раз.");   
     } finally {
         sending = false;
-        sendBtn.disabled = false;                         // повторная отправка возможна
+        sendBtn.disabled = false;                         
     }
 });
 
@@ -999,29 +996,19 @@ function orderService(value) {
     nameInput.focus({ preventScroll: true });                 
 }
 
-
-
-/* =====================================================================
-   ЛАБОРАТОРНАЯ №14. JSON, Web Storage, таймеры, Promise
-   ===================================================================== */
-
-/* ---------- Задание 01. JSON: массив <-> строка ---------- */
 const jsonProjects = JSON.stringify(projects);
 const restoredProjects = JSON.parse(jsonProjects);
-console.log(typeof jsonProjects, restoredProjects.length);        // "string" 12
+console.log(typeof jsonProjects, restoredProjects.length);        
 console.log(Array.isArray(restoredProjects), restoredProjects[0].title);
 
-/* ---------- Чтение JSON из localStorage с защитой от повреждённых данных ---------- */
 function readJSON(key, fallback) {
     try {
-        return JSON.parse(localStorage.getItem(key) ?? "null") ?? fallback;   // нет ключа или null -> запасное значение
+        return JSON.parse(localStorage.getItem(key) ?? "null") ?? fallback;  
     } catch (error) {
-        console.warn("Повреждённый JSON в localStorage, ключ:", key);   // SyntaxError перехвачен
+        console.warn("Повреждённый JSON в localStorage, ключ:", key);   
         return fallback;
     }
 }
-
-/* ---------- Задание 04. Сохранение и восстановление фильтров ---------- */
 function saveFilters() {
     localStorage.setItem("filters", JSON.stringify({ category, technology, sortBy }));
 }
@@ -1032,12 +1019,10 @@ function restoreFilters() {
     const technologies = [...techSelect.options].map(option => option.value);
     const sorts = [...sortSelect.options].map(option => option.value);
 
-    // Принимаем только допустимые значения, иначе остаётся значение по умолчанию
     category = categories.includes(saved.category) ? saved.category : category;
     technology = technologies.includes(saved.technology) ? saved.technology : technology;
     sortBy = sorts.includes(saved.sortBy) ? saved.sortBy : sortBy;
 
-    // Интерфейс должен совпадать с состоянием
     categoryButtons.forEach(button => {
         const isActive = button.dataset.category === category;
         button.classList.toggle("active", isActive);
@@ -1046,25 +1031,20 @@ function restoreFilters() {
     techSelect.value = technology;
     sortSelect.value = sortBy;
 }
-
-/* ---------- Задание 05. Восстановление черновика ---------- */
 messageInput.value = (localStorage.getItem("draft") ?? "").slice(0, MESSAGE_MAX);
 updateMessageCounter();
 
-/* ---------- Задание 06. SessionStorage: счётчик загрузок в текущей вкладке ---------- */
 const storedVisits = Number(sessionStorage.getItem("visits") ?? 0);
 const visits = (Number.isFinite(storedVisits) ? storedVisits : 0) + 1;
 sessionStorage.setItem("visits", String(visits));
 document.querySelector("#visit-counter").textContent = "Загрузок в этой вкладке: " + visits;
 console.log("Загрузок страницы в этой вкладке:", visits);
 
-/* ---------- Задания 07–08. Избранное: хранятся только ID проектов ---------- */
 function loadFavorites() {
     const ids = readJSON("favorites", []);
     if (!Array.isArray(ids)) {
         return [];
     }
-    // оставляем только существующие ID без повторов
     return ids.filter((id, index) => ids.indexOf(id) === index && projects.some(project => project.id === id));
 }
 
@@ -1078,7 +1058,7 @@ function toggleFavorite(id) {
     updateProjects();
     const heart = projectsList.querySelector('.favorite-btn[data-id="' + id + '"]');
     if (heart) {
-        heart.focus();                                    // карточки перерисованы — возвращаем фокус
+        heart.focus();                                
     }
 }
 
@@ -1087,34 +1067,30 @@ function filterFavorites(items) {
         ? items.filter(project => favorites.includes(project.id))
         : items;
 }
-
-/* ---------- Задание 11. Debounce ---------- */
 function debounce(fn, delay = 300) {
     let timerId;
-    return (...args) => {                                 // Rest собирает аргументы в массив
-        clearTimeout(timerId);                            // отменяем прежний таймер
-        timerId = setTimeout(() => fn(...args), delay);   // Spread передаёт их в функцию
+    return (...args) => {                                 
+        clearTimeout(timerId);                            
+        timerId = setTimeout(() => fn(...args), delay);   
     };
 }
-
-/* ---------- Задания 09–10. Автоматический слайдер отзывов ---------- */
 const slider = document.querySelector("#reviews-slider");
 let intervalId = null;
 
 function startSlider() {
     if (intervalId !== null) {
-        return;                                           // интервал уже запущен — второй не создаём
+        return;                                           
     }
-    intervalId = setInterval(nextSlide, 5000);            // nextSlide из лабораторной №11
+    intervalId = setInterval(nextSlide, 5000);            
 }
 
 function stopSlider() {
     clearInterval(intervalId);
-    intervalId = null;                                    // clearInterval сам переменную не сбрасывает
+    intervalId = null;                                    
 }
 
-slider.addEventListener("mouseenter", stopSlider);        // курсор над отзывами — пауза
-slider.addEventListener("mouseleave", startSlider);       // курсор ушёл — продолжаем
-slider.addEventListener("focusin", stopSlider);           // для клавиатуры: фокус на стрелках — пауза
+slider.addEventListener("mouseenter", stopSlider);       
+slider.addEventListener("mouseleave", startSlider);       
+slider.addEventListener("focusin", stopSlider);           
 slider.addEventListener("focusout", startSlider);
-startSlider();                                            // запуск после начального рендера отзывов
+startSlider();                                            

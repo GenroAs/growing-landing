@@ -1,6 +1,4 @@
-
-const SITE_KEYS = ["theme", "filters", "favorites", "draft"];   // рабочие ключи Growing Landing
-
+const SITE_KEYS = ["theme", "filters", "favorites", "draft"];   
 const logEl = document.querySelector("#log");
 const keysEl = document.querySelector("#keys");
 document.querySelector("#origin").textContent = location.origin;
@@ -54,7 +52,6 @@ document.querySelector("#btn-remove").addEventListener("click", () => {
 document.querySelector("#btn-clear").addEventListener("click", () => {
     const siteKeys = SITE_KEYS.filter(key => localStorage.getItem(key) !== null);
     if (siteKeys.length > 0) {
-        // Защита рабочих настроек: на origin сайта clear() не выполняем
         show("clear() НЕ выполнен: в хранилище есть рабочие ключи сайта (" + siteKeys.join(", ") +
             "). Откройте страницу на отдельном origin, например 127.0.0.1 вместо localhost.");
         return;
