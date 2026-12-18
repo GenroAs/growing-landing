@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест Web Storage · Growing Landing</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #202235; }
+        h1 { font-size: 1.5rem; }
+        .warning { border-left: 4px solid #e8a23b; background: #fff7e8; padding: .8rem 1rem; border-radius: .4rem; }
+        .buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+        button { padding: .6rem 1rem; border: 1px solid #7455e8; background: #fff; color: #5b3fd0; border-radius: .5rem; font: inherit; cursor: pointer; }
+        button:hover { background: #f1edff; }
+        button.danger { border-color: #c0392b; color: #c0392b; }
+        output { display: block; padding: .8rem 1rem; background: #f4f4fa; border-radius: .5rem; }
+        ol { padding-left: 1.4rem; }
+        li { font-family: Consolas, monospace; margin-bottom: .25rem; }
+        a { color: #5b3fd0; }
+    </style>
+</head>
+<body>
+<h1>Тест методов Web Storage</h1>
+<p><a href="index.html">← Вернуться на сайт</a></p>
+<p class="warning"><strong>Осторожно с clear().</strong> LocalStorage общий для всех страниц одного origin, поэтому clear()
+    здесь удалил бы тему, фильтры, избранное и черновик сайта. Страница не выполнит clear(), пока в хранилище есть
+    рабочие ключи сайта. Для проверки откройте её на отдельном origin, например
+    <code>http://127.0.0.1:5500/storage-test.html</code>, если сайт открыт на <code>http://localhost:5500</code>.</p>
+<p>Текущий origin: <code id="origin"></code></p>
+<div class="buttons">
+    <button type="button" id="btn-set">setItem("demo", "42")</button>
+    <button type="button" id="btn-get">getItem("demo")</button>
+    <button type="button" id="btn-missing">getItem("missing")</button>
+    <button type="button" id="btn-key">key(0)</button>
+    <button type="button" id="btn-length">length</button>
+    <button type="button" id="btn-remove">removeItem("demo")</button>
+    <button type="button" id="btn-clear" class="danger">clear()</button>
+</div>
+<h2>Ключи в хранилище сейчас</h2>
+<ol id="keys"></ol>
+<h2>Журнал операций</h2>
+<output id="log" aria-live="polite">Нажимайте кнопки и сравнивайте ключи в списке и в DevTools → Application → Local Storage.</output>
+<script src="js/storage-test.js"></script>
+</body>
+</html>
