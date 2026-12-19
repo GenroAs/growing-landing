@@ -6,7 +6,7 @@
     <meta name="description" content="Учебный проект Growing Landing — портфолио веб-разработчика">
     <title>Growing Landing — портфолио</title>
     <link rel="stylesheet" href="css/styles.css">
-    <script src="js/script.js" defer></script>
+    <script type="module" src="./js/main.js"></script>
 </head>
 <body id="top">
 <header class="header" >
@@ -16,7 +16,7 @@
         <label class="burger" for="nav-toggle"
                aria-label="Открыть или закрыть меню"><span></span><span></span><span></span></label>
         <nav class="nav" aria-label="Основная навигация">
-            <a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#contact">Контакты</a>
+            <a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#blog">Блог</a><a href="#contact">Контакты</a>
         </nav>
         <button class="theme-toggle" type="button" id="theme-toggle"
                 aria-label="Включить тёмную тему" aria-pressed="false" title="Переключить тему">☾
@@ -66,6 +66,11 @@
         </div>
     </section>
 
+    <div class="container content-status-wrap" id="content-region" aria-busy="false">
+        <p id="content-status" class="content-status" role="status" hidden></p>
+        <button type="button" id="retry" class="button button-outline" hidden>Повторить загрузку</button>
+    </div>
+
     <section class="section container about" id="about">
         <div class="section-heading">
             <div><p class="section-label">01 / Обо мне</p>
@@ -99,7 +104,7 @@
                     <h2>Что я могу <em>создать.</em></h2></div>
                 <p class="section-intro">Пока карточки статические. Позже будем управлять содержимым с помощью
                     JavaScript.</p></div>
-            <div class="cards" id="services-list"></div>
+            <div class="cards" id="services-list" hidden></div>
         </div>
     </section>
 
@@ -143,6 +148,7 @@
                     </select></label>
             </div>
         </div>
+        <div id="projects-content" hidden>
         <p class="projects-count" id="count" aria-live="polite"></p>
         <div class="projects-grid" id="projects-list"></div>
         <div class="empty-state hidden" id="empty-state">
@@ -151,6 +157,7 @@
         </div>
         <div class="show-more-wrap">
             <button type="button" class="button button-outline" id="show-more">Показать ещё</button>
+        </div>
         </div>
     </section>
 
@@ -208,7 +215,7 @@
                 <div><p class="section-label">06 / Отзывы</p>
                     <h2>Что говорят <em>обо мне.</em></h2></div>
                 <p class="section-intro">Листайте отзывы стрелками.</p></div>
-            <div class="reviews-slider" id="reviews-slider">
+            <div class="reviews-slider" id="reviews-slider" hidden>
             <div class="review-card" id="review-card">
                 <div class="review-stars" aria-label="Пять звёзд">★★★★★</div>
                 <blockquote id="review-text">«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная
@@ -229,10 +236,31 @@
         </div>
     </section>
 
+    <section class="section container" id="blog" aria-labelledby="blog-title">
+        <div class="section-heading">
+            <div><p class="section-label">07 / Блог</p>
+                <h2 id="blog-title">Читаю и <em>учусь.</em></h2></div>
+            <p class="section-intro">Посты загружаются с JSONPlaceholder через Fetch API. Ищите по заголовку,
+                выбирайте автора и открывайте комментарии.</p></div>
+        <div class="search-row">
+            <label class="search-field" for="blog-search"><span>Поиск по заголовку</span>
+                <input id="blog-search" type="search" placeholder="Введите часть заголовка" autocomplete="off"></label>
+            <label class="select-field" for="blog-author"><span>Автор</span>
+                <select id="blog-author"><option value="all">Все авторы</option></select></label>
+        </div>
+        <p id="blog-status" class="content-status" role="status" hidden></p>
+        <button type="button" id="blog-retry" class="button button-outline" hidden>Повторить</button>
+        <p class="projects-count" id="blog-count" aria-live="polite"></p>
+        <div class="blog-grid" id="blog-list"></div>
+        <div class="show-more-wrap">
+            <button type="button" class="button button-outline" id="blog-more" hidden>Показать ещё</button>
+        </div>
+    </section>
+
     <!-- Лекция №12: функции, параметры и return. Кнопка станет активной после JS-лабораторной. -->
     <section class="section container greeting-section" id="greeting-section">
         <div class="greeting-card">
-            <div><p class="section-label">07 / Приветствие</p>
+            <div><p class="section-label">08 / Приветствие</p>
                 <h2>Давайте <em>знакомиться.</em></h2>
                 <p id="greeting-message" aria-live="polite">Привет, будущий разработчик! 👋</p></div>
             <div class="greeting-input"><label for="visitor-name">Как вас зовут?</label>
@@ -246,7 +274,7 @@
 
     <section class="section contact-section" id="contact">
         <div class="container contact-grid">
-            <div><p class="section-label">08 / Контакты</p>
+            <div><p class="section-label">09 / Контакты</p>
                 <h2>Есть идея?<br><em>Давайте обсудим.</em></h2>
                 <p>Расскажите о задаче: заполните форму, и я отвечу на почту. Все поля проверяются прямо в браузере, данные никуда не отправляются.</p><a href="mailto:hello@example.com" class="contact-email">hello@example.com
                     ↗</a></div>
