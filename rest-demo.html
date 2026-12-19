@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REST-демо — Growing Landing</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .rest-page { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
+        .rest-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+        #rest-output { background: #f2f2f8; color: #202235; padding: 1rem; border-radius: .8rem; overflow: auto; max-height: 28rem; white-space: pre-wrap; }
+    </style>
+    <script type="module" src="./js/rest-demo-page.js"></script>
+</head>
+<body>
+<main class="rest-page">
+    <h1>REST-демо (лаба 15, задание 08)</h1>
+    <p>Учебная страница: запросы к <code>https://jsonplaceholder.typicode.com/posts</code>. Откройте DevTools → Network → Fetch/XHR
+        и сравните статусы. JSONPlaceholder имитирует изменения — на сервере данные не сохраняются.</p>
+    <div class="rest-actions">
+        <button class="button button-outline" type="button" data-action="get">GET</button>
+        <button class="button button-outline" type="button" data-action="post">POST</button>
+        <button class="button button-outline" type="button" data-action="put">PUT</button>
+        <button class="button button-outline" type="button" data-action="patch">PATCH</button>
+        <button class="button button-outline" type="button" data-action="delete">DELETE</button>
+        <button class="button button-outline" type="button" data-action="missing">GET 404</button>
+        <button class="button button-primary" type="button" data-action="all">Все подряд</button>
+    </div>
+    <pre id="rest-output" aria-live="polite">Нажмите кнопку — результат появится здесь.</pre>
+    <p><a href="index.html">← На главную</a></p>
+</main>
+</body>
+</html>
