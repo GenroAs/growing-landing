@@ -12,12 +12,18 @@
 - **Избранное:** кнопка ♡/♥ в карточках проектов, режим «Избранное» и счётчик избранных.
 - **Таймеры:** автопереключение отзывов каждые 5 секунд (пауза при наведении), поиск с Debounce 300 мс.
 - **Асинхронная форма:** имитация отправки через Promise и async/await с состояниями Loading, Success и Error без сервера.
+- **Fetch API (лаба 15):** проекты, услуги и отзывы загружаются из `data/*.json` через `Promise.all`; состояния Loading / Error / Empty / Success и кнопка «Повторить».
+- **Блог:** посты и авторы с JSONPlaceholder, поиск по заголовку + фильтр по автору, «Показать ещё» (по 6), комментарии по кнопке «Читать подробнее».
+- **REST-демо** (`rest-demo.html`): GET, POST, PUT, PATCH, DELETE на JSONPlaceholder, запускается только вручную.
 - **Форма обратной связи** с проверкой шести полей (имя, email, телефон, услуга, сообщение, согласие), регулярными выражениями, маской телефона `+996 (700) 123-456` и счётчиком символов. Отправка имитируется локально, без сервера.
 
 ## Запуск
 
+Проект использует ES-модули и `fetch()`, поэтому **файл нельзя открывать двойным кликом (`file://`)** — нужен HTTP-сервер.
+
 1. Скачайте или клонируйте репозиторий.
-2. Откройте `index.html` в браузере (или запустите расширение Live Server в VS Code).
+2. Откройте папку в VS Code и запустите расширение **Live Server** (Go Live), либо выполните `python -m http.server 8000` и откройте `http://localhost:8000`.
+3. Для раздела «Блог» и REST-демо нужен интернет (JSONPlaceholder).
 
 ## Структура
 
@@ -26,8 +32,11 @@ Growing Landing/
 ├── index.html      # главная страница
 ├── about.html      # страница «Обо мне»
 ├── storage-test.html # тест методов Web Storage (лаба 14)
+├── rest-demo.html  # учебная страница методов HTTP (лаба 15)
+├── data/           # projects.json, services.json, reviews.json
 ├── css/            # styles.css, about.css
-├── js/             # script.js, about.js
+├── js/             # ES-модули: main, api, content, projects, services, reviews,
+│                   # blog, theme, faq, form, storage, profile, rest-demo; about.js
 ├── Img/            # изображения проектов и фото
 └── README.md
 ```
@@ -39,6 +48,22 @@ Growing Landing/
 ## Лабораторная работа №14
 
 JSON, LocalStorage и SessionStorage, избранные проекты, setInterval и Debounce, Promise, async/await и состояния интерфейса формы.
+
+## Лабораторная работа №15
+
+Fetch API, JSON-файлы, ES Modules, обработка ошибок, REST-запросы к JSONPlaceholder, раздел «Блог», GitHub Pages.
+
+## Технологии
+
+HTML5, CSS3, Vanilla JavaScript (ES Modules, Fetch API, Promise, async/await), Git, GitHub Pages.
+
+## Скриншоты
+
+<!-- Вставьте свои: ![Главная](screenshots/main.png) ![Блог](screenshots/blog.png) -->
+
+## Публичная ссылка
+
+GitHub Pages: https://ВАШ-ЛОГИН.github.io/НАЗВАНИЕ-РЕПОЗИТОРИЯ/
 
 ## Git
 
