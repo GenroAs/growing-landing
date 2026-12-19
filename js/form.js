@@ -1,4 +1,3 @@
-/* Форма обратной связи (лабы 13–14): валидация, маска телефона, черновик, имитация отправки. */
 const contactForm = document.querySelector("#contact-form");
 const nameInput = document.querySelector("#contact-name");
 const emailInput = document.querySelector("#contact-email");
@@ -215,8 +214,6 @@ export function initForm() {
         }
     });
 
-
-    // восстановление черновика сообщения (лаба 14)
     messageInput.value = (localStorage.getItem("draft") ?? "").slice(0, MESSAGE_MAX);
     updateMessageCounter();
 }

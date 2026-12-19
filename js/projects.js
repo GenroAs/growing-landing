@@ -1,8 +1,6 @@
-/* Портфолио: поиск, фильтры, сортировка, «Показать ещё», избранное.
-   Данные приходят из data/projects.json через setProjects(). */
 import { readJSON } from "./storage.js";
 
-let projects = [];                    // единственный массив проектов
+let projects = [];                   
 let category = "all";
 let technology = "all";
 let sortBy = "default";
@@ -228,15 +226,13 @@ function debounce(fn, delay = 300) {
     };
 }
 
-// Вызывается из content.js после успешной загрузки data/projects.json.
 export function setProjects(data) {
     projects = data;
-    favorites = loadFavorites();        // избранное проверяем уже по загруженным ID
+    favorites = loadFavorites();        
     limit = PAGE_SIZE;
     updateProjects();
 }
 
-// Подписки на события — один раз; фильтры восстанавливаются ДО первой отрисовки.
 export function initProjects() {
     restoreFilters();
 

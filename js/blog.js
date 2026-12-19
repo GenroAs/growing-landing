@@ -1,5 +1,3 @@
-/* Лаба 15, задания 09–10. Раздел Blog: посты и авторы из JSONPlaceholder,
-   поиск + фильтр по автору, «Показать ещё» (+6), комментарии по кнопке. */
 import { API_URL, requestJSON } from "./api.js";
 
 const PAGE_SIZE = 6;
@@ -20,7 +18,6 @@ let limit = PAGE_SIZE;
 let loading = false;
 let bound = false;
 
-// Состояние комментариев по id поста: переживает перерисовку карточек.
 const commentsState = new Map();
 
 export function filterPosts(list, searchQuery, selectedAuthorId) {
@@ -32,7 +29,6 @@ export function filterPosts(list, searchQuery, selectedAuthorId) {
     });
 }
 
-/* ---------- состояния всего блога ---------- */
 function showBlogState(state, message = "") {
     blogStatus.dataset.state = state;
     blogStatus.textContent = message;
@@ -47,7 +43,6 @@ function showBlogState(state, message = "") {
     }
 }
 
-/* ---------- карточки ---------- */
 function createPostCard(post) {
     const author = users.find(user => user.id === post.userId);
 
@@ -126,7 +121,6 @@ function fillAuthors() {
     blogAuthor.value = authorId;
 }
 
-/* ---------- комментарии ---------- */
 function getState(postId) {
     if (!commentsState.has(postId)) {
         commentsState.set(postId, { status: "idle", open: false, comments: [] });
@@ -134,7 +128,6 @@ function getState(postId) {
     return commentsState.get(postId);
 }
 
-// Перерисовывает область комментариев ТЕКУЩЕЙ карточки поста.
 function updateCommentsView(card, postId) {
     const state = getState(postId);
     const toggleBtn = card.querySelector(".blog-toggle");
@@ -182,7 +175,7 @@ function refreshComments(postId) {
 async function loadComments(postId) {
     const state = getState(postId);
     if (state.status === "loading") {
-        return;                                      // запрос по этому посту уже идёт
+        return;                                      
     }
     state.status = "loading";
     refreshComments(postId);
@@ -195,7 +188,7 @@ async function loadComments(postId) {
         state.status = data.length === 0 ? "empty" : "loaded";
     } catch (error) {
         console.error("Комментарии поста " + postId + ":", error);
-        state.status = "error";                      // ошибка только в этой карточке, блог остаётся
+        state.status = "error";                      
     }
     refreshComments(postId);
 }
@@ -207,12 +200,11 @@ function toggleComments(postId) {
     }
     state.open = !state.open;
     if (state.open && (state.status === "idle" || state.status === "error")) {
-        loadComments(postId);                        // статус станет "loading" сразу
+        loadComments(postId);                        
     }
     refreshComments(postId);
 }
 
-/* ---------- загрузка блога ---------- */
 export async function loadBlog() {
     if (loading) {
         return;

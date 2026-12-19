@@ -1,4 +1,3 @@
-/* Тёмная/светлая тема, сохраняется в localStorage. */
 export function initTheme() {
     const themeBtn = document.querySelector(".theme-toggle");
 

@@ -1,4 +1,3 @@
-/* Слайдер отзывов. Данные приходят из data/reviews.json через setReviews(). */
 let reviews = [];
 let currentIndex = 0;
 let intervalId = null;
@@ -14,7 +13,7 @@ const slider = document.querySelector("#reviews-slider");
 
 function renderSlide() {
     if (reviews.length === 0) {
-        return;                                  // нечего показывать (Empty обрабатывает content.js)
+        return;                                 
     }
     const review = reviews[currentIndex];
     reviewText.textContent = review.text;
@@ -40,7 +39,7 @@ function prevSlide() {
 
 function startSlider() {
     if (intervalId !== null || reviews.length < 2) {
-        return;                                  // не дублируем таймер и не запускаем на пустом массиве
+        return;                        
     }
     intervalId = setInterval(nextSlide, 5000);
 }
@@ -55,7 +54,7 @@ export function setReviews(data) {
     reviews = data;
     currentIndex = 0;
     renderSlide();
-    startSlider();                               // запуск только после получения данных
+    startSlider();                       
 }
 
 export function initReviews() {

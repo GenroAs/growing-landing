@@ -14,7 +14,7 @@ const actions = {
 };
 
 function print(value) {
-    output.textContent = JSON.stringify(value, null, 2) + "\n\n" + output.textContent;   // textContent, не innerHTML
+    output.textContent = JSON.stringify(value, null, 2) + "\n\n" + output.textContent;  
 }
 
 for (const button of buttons) {
@@ -30,4 +30,4 @@ for (const button of buttons) {
     });
 }
 
-window.restDemo = demo;      // для экспериментов в консоли: restDemo.getPost(2)
+window.restDemo = demo;      

@@ -1,4 +1,3 @@
-/* Карточки услуг. Данные приходят из data/services.json через setServices(). */
 import { orderService } from "./form.js";
 
 let services = [];

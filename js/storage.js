@@ -1,4 +1,3 @@
-/* Работа с Web Storage (лаба 14): безопасное чтение JSON и счётчик загрузок. */
 export function readJSON(key, fallback) {
     try {
         return JSON.parse(localStorage.getItem(key) ?? "null") ?? fallback;

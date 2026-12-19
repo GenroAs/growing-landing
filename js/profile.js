@@ -1,4 +1,3 @@
-/* Данные разработчика (лабы 6–9): герой, «Обо мне», навыки, статистика. */
 const developer = {
     name: "Ахилес",
     position: "JavaScript Developer",
@@ -7,7 +6,7 @@ const developer = {
     isAvailable: true,
     skills: ["HTML", "CSS", "JavaScript", "Git", "Figma"],
     contacts: {
-        email: "adolf@example.com",
+        email: "adolf@gitler.com",
         phone: "+996999999999",
         city: "Бишкек",
         telegram: "@GenroAs"

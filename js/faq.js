@@ -1,4 +1,3 @@
-/* FAQ-аккордеон: одновременно открыт только один вопрос. */
 function setFaqState(item, isOpen) {
     const button = item.querySelector(".faq-question");
     const icon = button.querySelector("span");
